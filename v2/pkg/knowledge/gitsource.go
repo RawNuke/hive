@@ -176,6 +176,10 @@ func (g *GitSource) ensureCloned(ctx context.Context) error {
 		return gitPull(ctx, g.cloneDir)
 	}
 
+	if !strings.HasPrefix(g.config.URL, "https://") && !strings.HasPrefix(g.config.URL, "http://") {
+		return fmt.Errorf("knowledge source URL must use http:// or https:// scheme: %q", g.config.URL)
+	}
+
 	if err := os.MkdirAll(filepath.Dir(g.cloneDir), 0o755); err != nil {
 		return fmt.Errorf("creating parent dir: %w", err)
 	}
